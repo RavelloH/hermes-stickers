@@ -1,0 +1,30 @@
+name: hermes-stickers
+version: 0.1.0-beta.1
+description: Local-first reaction sticker search for Hermes Agent.
+author: RavelloH
+provides_tools:
+  - sticker_search
+provides_hooks:
+  - post_llm_call
+config_schema:
+  catalog_path:
+    type: str
+    description: Path to a version 1 sticker catalog (assets are relative to the catalog).
+  locale:
+    type: str
+    description: Candidate label language, defaults to en.
+  frequency:
+    type: str
+    description: Soft preference only (manual, rare, natural, frequent, always).
+  usage_enabled:
+    type: bool
+    description: Local aggregate exposure and final-reply adoption statistics (default true).
+  usage_path:
+    type: str
+    description: SQLite database location, defaults to Hermes state directory.
+  rotation:
+    type: bool
+    description: Small ranking preference against recently adopted stickers (default true).
+  asset_root:
+    type: str
+    description: Optional separate read-only media root; defaults to catalog parent.

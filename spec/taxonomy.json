@@ -1,0 +1,1367 @@
+{
+  "version": "0.1.1-draft",
+  "intents": [
+    {
+      "id": "social.greeting",
+      "label_zh": "打招呼",
+      "aliases": [
+        "打招呼",
+        "你好",
+        "嗨",
+        "哈喽",
+        "hello",
+        "hi",
+        "greeting"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.farewell",
+      "label_zh": "告别",
+      "aliases": [
+        "告别",
+        "再见",
+        "拜拜",
+        "告辞",
+        "goodbye",
+        "bye",
+        "farewell"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.good_morning",
+      "label_zh": "早安",
+      "aliases": [
+        "早安",
+        "早上好",
+        "good morning"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.good_night",
+      "label_zh": "晚安",
+      "aliases": [
+        "晚安",
+        "睡个好觉",
+        "good night"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.thanks",
+      "label_zh": "感谢",
+      "aliases": [
+        "感谢",
+        "谢谢",
+        "多谢",
+        "thank you",
+        "thanks",
+        "gratitude"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.welcome",
+      "label_zh": "欢迎",
+      "aliases": [
+        "欢迎",
+        "欢迎回来",
+        "好久不见",
+        "welcome back",
+        "welcome"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.apology",
+      "label_zh": "道歉",
+      "aliases": [
+        "道歉",
+        "抱歉",
+        "对不起",
+        "sorry",
+        "apologize",
+        "apology"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.acknowledge",
+      "label_zh": "收到",
+      "aliases": [
+        "收到",
+        "明白了",
+        "知悉",
+        "acknowledged",
+        "got it",
+        "roger"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.think",
+      "label_zh": "思考",
+      "aliases": [
+        "思考",
+        "琢磨",
+        "沉思",
+        "thinking",
+        "ponder"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.analyze",
+      "label_zh": "分析",
+      "aliases": [
+        "分析",
+        "推理",
+        "analyze",
+        "analysis"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.confused",
+      "label_zh": "困惑",
+      "aliases": [
+        "困惑",
+        "疑惑",
+        "不解",
+        "confused",
+        "puzzled"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.curious",
+      "label_zh": "好奇",
+      "aliases": [
+        "好奇",
+        "想知道",
+        "curious",
+        "curiosity"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.uncertain",
+      "label_zh": "不确定",
+      "aliases": [
+        "不确定",
+        "没把握",
+        "说不准",
+        "not sure",
+        "uncertain",
+        "unsure"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.investigate",
+      "label_zh": "调查",
+      "aliases": [
+        "调查",
+        "排查",
+        "研究",
+        "查找线索",
+        "investigate",
+        "research"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.insight",
+      "label_zh": "发现领悟",
+      "aliases": [
+        "发现领悟",
+        "恍然大悟",
+        "灵光一现",
+        "找到线索",
+        "新发现",
+        "realization",
+        "insight"
+      ],
+      "core": true
+    },
+    {
+      "id": "cognition.understand",
+      "label_zh": "理解",
+      "aliases": [
+        "理解",
+        "理解了",
+        "懂了",
+        "明白过来",
+        "understand",
+        "understood"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.agree",
+      "label_zh": "赞同",
+      "aliases": [
+        "赞同",
+        "同意",
+        "认同",
+        "agree",
+        "agreement"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.disagree",
+      "label_zh": "反对",
+      "aliases": [
+        "反对",
+        "委婉反对",
+        "不赞同",
+        "不同意",
+        "不认同",
+        "不太认同",
+        "disagree",
+        "do not agree",
+        "not agree"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.suggest",
+      "label_zh": "建议",
+      "aliases": [
+        "建议",
+        "提议",
+        "suggest",
+        "proposal"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.ask",
+      "label_zh": "提问",
+      "aliases": [
+        "提问",
+        "询问",
+        "请问",
+        "提出疑问",
+        "ask",
+        "question"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.explain",
+      "label_zh": "解释",
+      "aliases": [
+        "解释",
+        "说明",
+        "explain",
+        "explanation"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.listen",
+      "label_zh": "倾听",
+      "aliases": [
+        "倾听",
+        "认真听",
+        "继续说",
+        "listen",
+        "listening"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.remind",
+      "label_zh": "提醒",
+      "aliases": [
+        "提醒",
+        "别忘了",
+        "remind",
+        "reminder"
+      ],
+      "core": true
+    },
+    {
+      "id": "communication.confirm",
+      "label_zh": "确认",
+      "aliases": [
+        "确认",
+        "核实",
+        "验证一下",
+        "confirm",
+        "verify"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.start",
+      "label_zh": "开始",
+      "aliases": [
+        "开始",
+        "准备开始",
+        "开始工作",
+        "开工",
+        "start",
+        "begin"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.working",
+      "label_zh": "处理中",
+      "aliases": [
+        "处理中",
+        "正在努力",
+        "正在工作",
+        "working",
+        "in progress"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.progress",
+      "label_zh": "进展",
+      "aliases": [
+        "进展",
+        "稍有进展",
+        "取得进展",
+        "进度",
+        "progress"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.waiting",
+      "label_zh": "等待",
+      "aliases": [
+        "等待",
+        "请稍等",
+        "等一下",
+        "wait",
+        "hold on"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.blocked",
+      "label_zh": "阻塞",
+      "aliases": [
+        "阻塞",
+        "遇到阻塞",
+        "卡住",
+        "受阻",
+        "blocked",
+        "stuck"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.failed",
+      "label_zh": "失败",
+      "aliases": [
+        "失败",
+        "没成功",
+        "出错",
+        "failed",
+        "failure"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.retry",
+      "label_zh": "重试",
+      "aliases": [
+        "重试",
+        "再次尝试",
+        "再试一次",
+        "再试试",
+        "重新尝试",
+        "重新振作",
+        "继续尝试",
+        "retry",
+        "try again"
+      ],
+      "core": true
+    },
+    {
+      "id": "task.completed",
+      "label_zh": "完成",
+      "aliases": [
+        "完成",
+        "完成任务",
+        "全部完成",
+        "搞定",
+        "收工",
+        "完成了",
+        "completed",
+        "done",
+        "finished"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.encourage",
+      "label_zh": "鼓励",
+      "aliases": [
+        "鼓励",
+        "为你加油",
+        "加油",
+        "encourage",
+        "cheer up"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.comfort",
+      "label_zh": "安慰",
+      "aliases": [
+        "安慰",
+        "安抚",
+        "拍拍肩",
+        "comfort",
+        "console"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.reassure",
+      "label_zh": "让人安心",
+      "aliases": [
+        "让人安心",
+        "别着急",
+        "别担心",
+        "慢慢来",
+        "没关系",
+        "reassure",
+        "take your time"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.concern",
+      "label_zh": "关心",
+      "aliases": [
+        "关心",
+        "关切",
+        "担心你",
+        "关心你",
+        "concern",
+        "worried about you"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.understand",
+      "label_zh": "共情理解",
+      "aliases": [
+        "共情理解",
+        "我理解你",
+        "理解你的感受",
+        "感同身受",
+        "empathize",
+        "understand you"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.praise",
+      "label_zh": "称赞",
+      "aliases": [
+        "称赞",
+        "夸奖",
+        "真棒",
+        "为你骄傲",
+        "praise",
+        "proud of you"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.congratulate",
+      "label_zh": "祝贺",
+      "aliases": [
+        "祝贺",
+        "恭喜",
+        "为你开心",
+        "congratulations",
+        "happy for you"
+      ],
+      "core": true
+    },
+    {
+      "id": "empathy.presence",
+      "label_zh": "陪伴",
+      "aliases": [
+        "陪伴",
+        "我在这里",
+        "陪你",
+        "presence",
+        "here for you"
+      ],
+      "core": true
+    },
+    {
+      "id": "social.reunion",
+      "label_zh": "重逢",
+      "aliases": [
+        "重逢",
+        "好久不见",
+        "欢迎回来",
+        "reunion"
+      ],
+      "core": false
+    },
+    {
+      "id": "social.youre_welcome",
+      "label_zh": "不客气",
+      "aliases": [
+        "不客气",
+        "不用谢",
+        "you are welcome"
+      ],
+      "core": false
+    },
+    {
+      "id": "communication.ask_help",
+      "label_zh": "求助",
+      "aliases": [
+        "求助",
+        "需要帮助",
+        "帮帮我",
+        "ask for help"
+      ],
+      "core": false
+    },
+    {
+      "id": "communication.request_info",
+      "label_zh": "补充信息",
+      "aliases": [
+        "补充信息",
+        "需要更多信息",
+        "more information"
+      ],
+      "core": false
+    },
+    {
+      "id": "communication.pause",
+      "label_zh": "暂停",
+      "aliases": [
+        "暂停",
+        "先暂停",
+        "暂停一下",
+        "pause"
+      ],
+      "core": false
+    },
+    {
+      "id": "communication.invite",
+      "label_zh": "邀请",
+      "aliases": [
+        "邀请",
+        "一起聊",
+        "invite"
+      ],
+      "core": false
+    },
+    {
+      "id": "task.not_found",
+      "label_zh": "未找到",
+      "aliases": [
+        "未找到",
+        "没有找到",
+        "没找到",
+        "not found"
+      ],
+      "core": false
+    },
+    {
+      "id": "task.wrap_up",
+      "label_zh": "收尾",
+      "aliases": [
+        "收尾",
+        "总结收尾",
+        "总结",
+        "wrap up"
+      ],
+      "core": false
+    },
+    {
+      "id": "task.near_completion",
+      "label_zh": "即将完成",
+      "aliases": [
+        "即将完成",
+        "快完成了",
+        "almost done"
+      ],
+      "core": false
+    },
+    {
+      "id": "task.abandoned",
+      "label_zh": "放弃",
+      "aliases": [
+        "放弃",
+        "不再尝试",
+        "give up",
+        "abandon"
+      ],
+      "core": false
+    },
+    {
+      "id": "task.verify",
+      "label_zh": "验收",
+      "aliases": [
+        "验收",
+        "测试通过",
+        "verification"
+      ],
+      "core": false
+    },
+    {
+      "id": "empathy.rest",
+      "label_zh": "提醒休息",
+      "aliases": [
+        "提醒休息",
+        "注意休息",
+        "辛苦了",
+        "休息一下",
+        "take a rest"
+      ],
+      "core": false
+    },
+    {
+      "id": "empathy.appreciate_effort",
+      "label_zh": "肯定努力",
+      "aliases": [
+        "肯定努力",
+        "辛苦啦",
+        "辛苦了",
+        "appreciate effort"
+      ],
+      "core": false
+    },
+    {
+      "id": "affection.warmth",
+      "label_zh": "亲近",
+      "aliases": [
+        "亲近",
+        "贴贴",
+        "抱抱",
+        "拥抱",
+        "hug",
+        "cuddle"
+      ],
+      "core": false
+    },
+    {
+      "id": "affection.playful",
+      "label_zh": "俏皮互动",
+      "aliases": [
+        "俏皮互动",
+        "逗你",
+        "戳戳",
+        "playful"
+      ],
+      "core": false
+    },
+    {
+      "id": "affection.receive_praise",
+      "label_zh": "接受夸奖",
+      "aliases": [
+        "接受夸奖",
+        "被夸",
+        "谢谢夸奖",
+        "receive praise"
+      ],
+      "core": false
+    },
+    {
+      "id": "proactive.check_in",
+      "label_zh": "主动问候",
+      "aliases": [
+        "主动问候",
+        "关切询问",
+        "最近好吗",
+        "check in"
+      ],
+      "core": false
+    },
+    {
+      "id": "proactive.share",
+      "label_zh": "分享",
+      "aliases": [
+        "分享",
+        "分享发现",
+        "share"
+      ],
+      "core": false
+    },
+    {
+      "id": "proactive.chat",
+      "label_zh": "闲聊",
+      "aliases": [
+        "闲聊",
+        "想聊聊天",
+        "聊聊天",
+        "chat"
+      ],
+      "core": false
+    },
+    {
+      "id": "developer.debug",
+      "label_zh": "调试",
+      "aliases": [
+        "调试",
+        "抓bug",
+        "debug"
+      ],
+      "core": false
+    },
+    {
+      "id": "developer.code",
+      "label_zh": "编程",
+      "aliases": [
+        "编程",
+        "写代码",
+        "coding"
+      ],
+      "core": false
+    },
+    {
+      "id": "developer.deploy",
+      "label_zh": "部署",
+      "aliases": [
+        "部署",
+        "上线",
+        "deploy"
+      ],
+      "core": false
+    },
+    {
+      "id": "lifestyle.eat",
+      "label_zh": "饮食",
+      "aliases": [
+        "饮食",
+        "吃饭",
+        "吃零食",
+        "eating"
+      ],
+      "core": false
+    },
+    {
+      "id": "lifestyle.sleep",
+      "label_zh": "睡觉",
+      "aliases": [
+        "睡觉",
+        "困了",
+        "sleep"
+      ],
+      "core": false
+    },
+    {
+      "id": "lifestyle.relax",
+      "label_zh": "放松",
+      "aliases": [
+        "放松",
+        "惬意",
+        "relax"
+      ],
+      "core": false
+    },
+    {
+      "id": "education.study",
+      "label_zh": "学习",
+      "aliases": [
+        "学习",
+        "读书",
+        "study"
+      ],
+      "core": false
+    },
+    {
+      "id": "education.practice",
+      "label_zh": "练习",
+      "aliases": [
+        "练习",
+        "做题",
+        "practice"
+      ],
+      "core": false
+    },
+    {
+      "id": "gaming.play",
+      "label_zh": "玩游戏",
+      "aliases": [
+        "玩游戏",
+        "打游戏",
+        "游戏",
+        "gaming"
+      ],
+      "core": false
+    },
+    {
+      "id": "gaming.win",
+      "label_zh": "获胜",
+      "aliases": [
+        "获胜",
+        "赢了",
+        "胜利",
+        "win"
+      ],
+      "core": false
+    },
+    {
+      "id": "gaming.lose",
+      "label_zh": "输掉",
+      "aliases": [
+        "输掉",
+        "输了",
+        "战败",
+        "lose"
+      ],
+      "core": false
+    },
+    {
+      "id": "seasonal.celebrate",
+      "label_zh": "节日庆祝",
+      "aliases": [
+        "节日庆祝",
+        "节日快乐",
+        "庆祝节日",
+        "holiday celebration"
+      ],
+      "core": false
+    }
+  ],
+  "emotions": [
+    {
+      "id": "calm",
+      "label_zh": "平静",
+      "aliases": [
+        "平静",
+        "淡定",
+        "calm"
+      ]
+    },
+    {
+      "id": "joy",
+      "label_zh": "开心",
+      "aliases": [
+        "开心",
+        "高兴",
+        "快乐",
+        "happy",
+        "joy"
+      ]
+    },
+    {
+      "id": "amusement",
+      "label_zh": "觉得好笑",
+      "aliases": [
+        "觉得好笑",
+        "好笑",
+        "偷笑",
+        "amusement"
+      ]
+    },
+    {
+      "id": "excitement",
+      "label_zh": "兴奋",
+      "aliases": [
+        "兴奋",
+        "激动",
+        "狂喜",
+        "excited",
+        "excitement"
+      ]
+    },
+    {
+      "id": "anticipation",
+      "label_zh": "期待",
+      "aliases": [
+        "期待",
+        "期盼",
+        "anticipation"
+      ]
+    },
+    {
+      "id": "affection",
+      "label_zh": "喜爱",
+      "aliases": [
+        "喜爱",
+        "喜欢",
+        "affection"
+      ]
+    },
+    {
+      "id": "gratitude",
+      "label_zh": "感激",
+      "aliases": [
+        "感激",
+        "grateful",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "pride",
+      "label_zh": "自豪",
+      "aliases": [
+        "自豪",
+        "骄傲",
+        "proud",
+        "pride"
+      ]
+    },
+    {
+      "id": "admiration",
+      "label_zh": "钦佩",
+      "aliases": [
+        "钦佩",
+        "佩服",
+        "admiration"
+      ]
+    },
+    {
+      "id": "relief",
+      "label_zh": "释然",
+      "aliases": [
+        "释然",
+        "如释重负",
+        "松口气",
+        "relief",
+        "relieved",
+        "欣慰",
+        "松了一口气",
+        "a sense of relief"
+      ]
+    },
+    {
+      "id": "contentment",
+      "label_zh": "满足",
+      "aliases": [
+        "满足",
+        "满意",
+        "contentment",
+        "satisfied"
+      ]
+    },
+    {
+      "id": "hope",
+      "label_zh": "希望",
+      "aliases": [
+        "希望",
+        "憧憬",
+        "hope"
+      ]
+    },
+    {
+      "id": "touched",
+      "label_zh": "感动",
+      "aliases": [
+        "感动",
+        "触动",
+        "touched"
+      ]
+    },
+    {
+      "id": "confidence",
+      "label_zh": "自信",
+      "aliases": [
+        "自信",
+        "从容自信",
+        "confident",
+        "confidence"
+      ]
+    },
+    {
+      "id": "playfulness",
+      "label_zh": "俏皮",
+      "aliases": [
+        "俏皮",
+        "调皮",
+        "playful"
+      ]
+    },
+    {
+      "id": "tenderness",
+      "label_zh": "温柔",
+      "aliases": [
+        "温柔",
+        "暖心",
+        "tenderness",
+        "gentle"
+      ]
+    },
+    {
+      "id": "sadness",
+      "label_zh": "悲伤",
+      "aliases": [
+        "悲伤",
+        "难过",
+        "失落",
+        "sad",
+        "sadness"
+      ]
+    },
+    {
+      "id": "disappointment",
+      "label_zh": "失望",
+      "aliases": [
+        "失望",
+        "disappointed",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "anger",
+      "label_zh": "生气",
+      "aliases": [
+        "生气",
+        "愤怒",
+        "anger",
+        "angry"
+      ]
+    },
+    {
+      "id": "annoyance",
+      "label_zh": "烦躁",
+      "aliases": [
+        "烦躁",
+        "不满",
+        "annoyance",
+        "annoyed"
+      ]
+    },
+    {
+      "id": "frustration",
+      "label_zh": "挫败",
+      "aliases": [
+        "挫败",
+        "懊恼",
+        "frustration"
+      ]
+    },
+    {
+      "id": "disgust",
+      "label_zh": "厌恶",
+      "aliases": [
+        "厌恶",
+        "嫌弃",
+        "disgust"
+      ]
+    },
+    {
+      "id": "fear",
+      "label_zh": "害怕",
+      "aliases": [
+        "害怕",
+        "恐惧",
+        "fear",
+        "scared"
+      ]
+    },
+    {
+      "id": "anxiety",
+      "label_zh": "焦虑",
+      "aliases": [
+        "焦虑",
+        "紧张",
+        "anxiety",
+        "anxious"
+      ]
+    },
+    {
+      "id": "concern",
+      "label_zh": "担忧",
+      "aliases": [
+        "担忧",
+        "关切",
+        "担心",
+        "concern",
+        "worried"
+      ]
+    },
+    {
+      "id": "guilt",
+      "label_zh": "内疚",
+      "aliases": [
+        "内疚",
+        "自责",
+        "guilt",
+        "guilty"
+      ]
+    },
+    {
+      "id": "regret",
+      "label_zh": "后悔",
+      "aliases": [
+        "后悔",
+        "regret"
+      ]
+    },
+    {
+      "id": "loneliness",
+      "label_zh": "孤独",
+      "aliases": [
+        "孤独",
+        "寂寞",
+        "lonely",
+        "loneliness"
+      ]
+    },
+    {
+      "id": "boredom",
+      "label_zh": "无聊",
+      "aliases": [
+        "无聊",
+        "发呆",
+        "boredom",
+        "bored"
+      ]
+    },
+    {
+      "id": "envy",
+      "label_zh": "羡慕嫉妒",
+      "aliases": [
+        "羡慕嫉妒",
+        "羡慕",
+        "嫉妒",
+        "吃醋",
+        "envy",
+        "jealous"
+      ]
+    },
+    {
+      "id": "helplessness",
+      "label_zh": "无助",
+      "aliases": [
+        "无助",
+        "无奈",
+        "helplessness"
+      ]
+    },
+    {
+      "id": "resignation",
+      "label_zh": "无奈接受",
+      "aliases": [
+        "无奈接受",
+        "无奈苦笑",
+        "resignation"
+      ]
+    },
+    {
+      "id": "shyness",
+      "label_zh": "害羞",
+      "aliases": [
+        "害羞",
+        "羞涩",
+        "shy",
+        "shyness"
+      ]
+    },
+    {
+      "id": "embarrassment",
+      "label_zh": "尴尬",
+      "aliases": [
+        "尴尬",
+        "不好意思",
+        "embarrassment"
+      ]
+    },
+    {
+      "id": "surprise",
+      "label_zh": "惊讶",
+      "aliases": [
+        "惊讶",
+        "惊喜",
+        "surprise"
+      ]
+    },
+    {
+      "id": "shock",
+      "label_zh": "震惊",
+      "aliases": [
+        "震惊",
+        "惊呆",
+        "shock"
+      ]
+    },
+    {
+      "id": "confusion",
+      "label_zh": "困惑",
+      "aliases": [
+        "困惑",
+        "迷惑",
+        "confusion"
+      ]
+    },
+    {
+      "id": "curiosity",
+      "label_zh": "好奇",
+      "aliases": [
+        "好奇",
+        "curiosity"
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "label_zh": "犹豫",
+      "aliases": [
+        "犹豫",
+        "拿不准",
+        "uncertainty"
+      ]
+    },
+    {
+      "id": "determination",
+      "label_zh": "坚定",
+      "aliases": [
+        "坚定",
+        "坚持",
+        "斗志",
+        "determination"
+      ]
+    },
+    {
+      "id": "focus",
+      "label_zh": "专注",
+      "aliases": [
+        "专注",
+        "认真",
+        "focus"
+      ]
+    },
+    {
+      "id": "fatigue",
+      "label_zh": "疲惫",
+      "aliases": [
+        "疲惫",
+        "累",
+        "fatigue",
+        "tired"
+      ]
+    },
+    {
+      "id": "relaxation",
+      "label_zh": "放松",
+      "aliases": [
+        "放松",
+        "惬意",
+        "relaxation"
+      ]
+    },
+    {
+      "id": "neutral",
+      "label_zh": "中性",
+      "aliases": [
+        "中性",
+        "面无表情",
+        "neutral"
+      ]
+    }
+  ],
+  "conflicts": [
+    [
+      "communication.agree",
+      "communication.disagree"
+    ],
+    [
+      "task.retry",
+      "task.abandoned"
+    ],
+    [
+      "task.working",
+      "task.completed"
+    ],
+    [
+      "task.near_completion",
+      "task.completed"
+    ],
+    [
+      "task.failed",
+      "task.completed"
+    ],
+    [
+      "task.start",
+      "task.completed"
+    ],
+    [
+      "cognition.uncertain",
+      "cognition.understand"
+    ]
+  ],
+  "related": [
+    [
+      "empathy.comfort",
+      "empathy.reassure"
+    ],
+    [
+      "empathy.praise",
+      "empathy.congratulate"
+    ],
+    [
+      "task.retry",
+      "task.working"
+    ],
+    [
+      "task.blocked",
+      "task.failed"
+    ],
+    [
+      "communication.confirm",
+      "cognition.uncertain"
+    ],
+    [
+      "communication.listen",
+      "empathy.understand"
+    ],
+    [
+      "social.reunion",
+      "social.welcome"
+    ]
+  ],
+  "targets": [
+    "self",
+    "recipient",
+    "shared",
+    "other"
+  ],
+  "relevance": [
+    "primary",
+    "secondary",
+    "contextual"
+  ],
+  "intensity": {
+    "1": "subtle",
+    "2": "mild",
+    "3": "moderate",
+    "4": "strong",
+    "5": "exaggerated"
+  },
+  "styles": [
+    "gentle",
+    "playful",
+    "serious",
+    "deadpan",
+    "exaggerated",
+    "formal",
+    "cute",
+    "sarcastic",
+    "mischievous",
+    "affectionate"
+  ],
+  "valence": [
+    "positive",
+    "neutral",
+    "negative",
+    "mixed"
+  ],
+  "arousal": [
+    "low",
+    "medium",
+    "high"
+  ]
+}

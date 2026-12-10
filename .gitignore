@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.zip
+private/
+catalog*.json
+!spec/sticker.schema.json
+.pytest_cache/
+
+*.sqlite3
+*.sqlite3-*
