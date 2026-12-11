@@ -13,9 +13,9 @@ class Usage:
         self._init_lock=threading.Lock()
         self._initialized=None
     @contextmanager
-    def db(self):
+    def db(self, *, write=False):
         self.path.parent.mkdir(parents=True,exist_ok=True)
-        c=sqlite3.connect(self.path,timeout=1.0)
+        c=sqlite3.connect(self.path,timeout=5.0)
         try:
             # WAL keeps readers independent of writers. Schema initialization is
             # once per instance, not once per search. DB must be on local storage.
@@ -38,10 +38,12 @@ CREATE TABLE IF NOT EXISTS recent(ns TEXT, session TEXT, id TEXT, at REAL, PRIMA
                             if attempt==2 or not any(w in str(e).lower() for w in ("locked","busy")):raise
                             time.sleep(.03*(attempt+1))
             with c:
+                # Acquire the write lock before any reads; avoid a deferred read-to-write upgrade.
+                if write:c.execute("BEGIN IMMEDIATE")
                 yield c
         finally:c.close()
     def record_search(self,candidates):
-        with self.db() as c:
+        with self.db(write=True) as c:
             c.execute("INSERT INTO totals VALUES(?,1,?) ON CONFLICT(ns) DO UPDATE SET searches=searches+1,matched=matched+excluded.matched",(self.ns,int(bool(candidates))))
             for x in candidates:
                 i=x["id"];p=x["directive"].split("MEDIA:",1)[1]
@@ -57,7 +59,7 @@ CREATE TABLE IF NOT EXISTS recent(ns TEXT, session TEXT, id TEXT, at REAL, PRIMA
         if not paths or not session or not turn or not self.path.exists():return 0
         now=time.time() if now is None else now
         sh=digest(session);th=digest(turn);n=0
-        with self.db() as c:
+        with self.db(write=True) as c:
             ids=set()
             for p in set(paths):
                 row=c.execute("SELECT id FROM media WHERE ns=? AND path_hash=?",(self.ns,digest(p))).fetchone()
@@ -74,7 +76,7 @@ CREATE TABLE IF NOT EXISTS recent(ns TEXT, session TEXT, id TEXT, at REAL, PRIMA
             c.execute("DELETE FROM recent WHERE ns=? AND session NOT IN (SELECT session FROM recent WHERE ns=? GROUP BY session ORDER BY max(at) DESC,session LIMIT 256)",(self.ns,self.ns))
         return n
     def import_legacy(self,snapshot):
-        with self.db() as c:
+        with self.db(write=True) as c:
             c.execute("INSERT INTO legacy_snapshot VALUES(?,?) ON CONFLICT(ns) DO UPDATE SET data=excluded.data",(self.ns,json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))))
     def report(self):
         if not self.path.exists():return {"searches":0,"matched":0,"items":[]}

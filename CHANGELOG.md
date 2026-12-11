@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.3
+
+- Serialize aggregate usage writes with immediate transactions and allow bounded SQLite lock contention during concurrent searches.
+
 ## 0.1.0-beta.2
 
 - Resolve known Cron delivery platforms and accept an optional detached-task `platform` format hint. Real routes take precedence; the hint never changes routing.
