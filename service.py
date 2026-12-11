@@ -30,7 +30,8 @@ def resolve_platform(session_platform, cron_platform=None, requested=None):
         raise ValueError("invalid platform")
     if session not in _NO_DESTINATION:
         return session
-    if session == "cron" and cron not in _NO_DESTINATION:
+    # Hermes clears the ordinary session platform during scheduled runs.
+    if cron not in _NO_DESTINATION:
         return cron
     return normalize(requested) or session or "unknown"
 

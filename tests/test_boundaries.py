@@ -46,7 +46,7 @@ class Boundaries(unittest.TestCase):
             mod.register(ctx)
             self.assertEqual(list(ctx.tools),["sticker_search"]);self.assertFalse(ctx.hooks)
             self.assertTrue(json.loads(ctx.tools["sticker_search"]["handler"]({"query":"happy"}))["matched"])
-            with patch.dict(sys.modules,{"gateway.session_context":types.SimpleNamespace(get_session_env=lambda k:{"HERMES_SESSION_PLATFORM":"cron","HERMES_CRON_AUTO_DELIVER_PLATFORM":"telegram"}.get(k))}):
+            with patch.dict(sys.modules,{"gateway.session_context":types.SimpleNamespace(get_session_env=lambda k:{"HERMES_SESSION_PLATFORM":"","HERMES_CRON_AUTO_DELIVER_PLATFORM":"telegram"}.get(k))}):
                 cron_ctx=Context({"catalog_path":str(self.path),"usage_enabled":False})
                 mod.register(cron_ctx)
                 result=json.loads(cron_ctx.tools["sticker_search"]["handler"]({"query":"happy"}))

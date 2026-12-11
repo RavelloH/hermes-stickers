@@ -21,6 +21,10 @@ def schema(frequency="natural"):
 def register(ctx):
     from hermes_constants import get_hermes_home
     from gateway.session_context import get_session_env
+    try:
+        from gateway.session_context import bound_session_env as cron_session_env
+    except ImportError:
+        cron_session_env=get_session_env
     path=ctx.get_config("catalog_path") or str(get_hermes_home()/"assets"/"stickers"/"catalog.json")
     enabled=ctx.get_config("usage_enabled",True)
     rotation=ctx.get_config("rotation",True)
@@ -34,7 +38,7 @@ def register(ctx):
     def handle(args,**kwargs):
         platform=get_session_env("HERMES_SESSION_PLATFORM") or "unknown"
         session=kwargs.get("session_id") or get_session_env("HERMES_SESSION_ID") or None
-        return service.handle(args,platform=platform,session=session,cron_platform=get_session_env("HERMES_CRON_AUTO_DELIVER_PLATFORM"))
+        return service.handle(args,platform=platform,session=session,cron_platform=cron_session_env("HERMES_CRON_AUTO_DELIVER_PLATFORM"))
     tool=schema(frequency)
     ctx.register_tool(name="sticker_search",toolset="stickers",schema=tool,handler=handle,description=tool["description"])
     if enabled:

@@ -29,7 +29,7 @@ class ServiceTests(unittest.TestCase):
  def test_discord(self):self.assertTrue(self.call("demo-smile","discord")["candidates"][0]["directive"].endswith(".webp"))
  def test_photon(self):self.assertTrue(self.call("demo-smile","photon")["candidates"][0]["directive"].endswith(".png"))
  def test_delivery_platform_resolution(self):
-  cases=[("cron",None,"telegram",True),("cron","telegram",None,True),("cron","telegram","photon",True),("cron","photon","telegram",False),("cron","local","telegram",True),("photon","telegram","telegram",False),("telegram",None,"photon",True),("cron",None,None,False)]
+  cases=[("unknown","telegram",None,True),("","telegram",None,True),("local","telegram","photon",True),("cron",None,"telegram",True),("cron","telegram",None,True),("cron","telegram","photon",True),("cron","photon","telegram",False),("cron","local","telegram",True),("photon","telegram","telegram",False),("telegram",None,"photon",True),("cron",None,None,False)]
   for session,cron,requested,webp in cases:
    with self.subTest(session=session,cron=cron,requested=requested):
     args={"query":"demo-smile"}

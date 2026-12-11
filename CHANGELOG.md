@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.4
+
+- Honor bound Cron auto-delivery context when Hermes intentionally clears the ordinary session platform. Prefer bound context over ambient environment where available.
+
 ## 0.1.0-beta.3
 
 - Serialize aggregate usage writes with immediate transactions and allow bounded SQLite lock contention during concurrent searches.
