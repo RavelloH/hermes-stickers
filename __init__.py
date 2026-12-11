@@ -15,6 +15,7 @@ def schema(frequency="natural"):
         "exclude":{"type":"array","items":{"type":"string"},"description":"Undesired expressions or visual features."},
         "limit":{"type":"integer","minimum":1,"maximum":20},
         "variants":{"type":"boolean","description":"Include closely related visual variants."},
+        "platform":{"type":"string","description":"Eventual delivery platform for media formatting only (e.g. telegram, photon). Set explicitly when a detached Cron task provides a target; real chat or Cron delivery targets take precedence. Does not route messages."},
         "mode":{"type":"string","enum":["auto","photo","mixed"],"description":"Use mixed/photo when sending other images in the same reply."}},
         "required":["query"],"additionalProperties":False}}
 def register(ctx):
@@ -33,7 +34,7 @@ def register(ctx):
     def handle(args,**kwargs):
         platform=get_session_env("HERMES_SESSION_PLATFORM") or "unknown"
         session=kwargs.get("session_id") or get_session_env("HERMES_SESSION_ID") or None
-        return service.handle(args,platform=platform,session=session)
+        return service.handle(args,platform=platform,session=session,cron_platform=get_session_env("HERMES_CRON_AUTO_DELIVER_PLATFORM"))
     tool=schema(frequency)
     ctx.register_tool(name="sticker_search",toolset="stickers",schema=tool,handler=handle,description=tool["description"])
     if enabled:

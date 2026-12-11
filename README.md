@@ -140,3 +140,7 @@ media are not covered by this repository's license.
 Built for Hermes Agent.
 
 </div>
+
+### Detached tasks and delivery formats
+
+`sticker_search` selects the format from the real chat or known Cron auto-delivery platform. For a detached task whose Cron output is local but whose eventual destination is supplied in the prompt, pass `platform` (for example `telegram` or `photon`). This is a media-format hint, not a delivery route. Telegram auto mode uses WebP with `[[as_document]]`; mixed/photo modes prefer PNG. Copy the returned directive verbatim.

@@ -18,6 +18,22 @@ def media_file(root,rel,fmt):
         return f
     except (OSError,ValueError):return None
 
+_NO_DESTINATION = frozenset(("", "unknown", "cron", "local", "cli", "tool"))
+
+def resolve_platform(session_platform, cron_platform=None, requested=None):
+    """Select media format only; never select or authorize a delivery route."""
+    def normalize(value):
+        return value.strip().lower() if isinstance(value, str) else ""
+    session = normalize(session_platform)
+    cron = normalize(cron_platform)
+    if requested is not None and (not isinstance(requested, str) or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}", requested)):
+        raise ValueError("invalid platform")
+    if session not in _NO_DESTINATION:
+        return session
+    if session == "cron" and cron not in _NO_DESTINATION:
+        return cron
+    return normalize(requested) or session or "unknown"
+
 def delivery(root,item,platform,mode):
     prefer=("webp","png") if platform in ("telegram","discord") and mode=="auto" else ("png","webp")
     for fmt in prefer:
@@ -69,10 +85,12 @@ class StickerService:
         except (sqlite3.Error,OSError,ValueError):
             logger.warning("Sticker usage unavailable; search remains enabled")
             return None
-    def handle(self,args,platform="unknown",session=None):
+    def handle(self,args,platform="unknown",session=None,cron_platform=None):
         try:
             if not isinstance(args,dict):raise ValueError("Expected object arguments")
-            if set(args)-{"query","intent","emotion","intensity","target","exclude","limit","variants","mode"}:raise ValueError("Unknown sticker search argument")
+            if set(args)-{"query","intent","emotion","intensity","target","exclude","limit","variants","mode","platform"}:raise ValueError("Unknown sticker search argument")
+            if "platform" in args and args["platform"] is None:raise ValueError("invalid platform")
+            platform=resolve_platform(platform,cron_platform,args.get("platform"))
             if "intent" in args and (not isinstance(args["intent"],str) or not args["intent"].strip() or len(args["intent"])>160):raise ValueError("invalid intent")
             q=args.get("query","")
             if not isinstance(q,str) or not q.strip() or len(q)>512:raise ValueError("query must contain 1-512 characters")

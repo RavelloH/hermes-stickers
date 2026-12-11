@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.2
+
+- Resolve known Cron delivery platforms and accept an optional detached-task `platform` format hint. Real routes take precedence; the hint never changes routing.
+- Preserve Telegram WebP document directives and PNG for Photon, including mixed-media behavior.
+- Add platform precedence and registered-tool regression tests.
+
 ## 0.1.0-beta.1
 
 First public beta.

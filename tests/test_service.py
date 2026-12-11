@@ -28,6 +28,19 @@ class ServiceTests(unittest.TestCase):
  def test_telegram(self):self.assertTrue(self.call("demo-smile","telegram")["candidates"][0]["directive"].startswith("[[as_document]]\nMEDIA:"))
  def test_discord(self):self.assertTrue(self.call("demo-smile","discord")["candidates"][0]["directive"].endswith(".webp"))
  def test_photon(self):self.assertTrue(self.call("demo-smile","photon")["candidates"][0]["directive"].endswith(".png"))
+ def test_delivery_platform_resolution(self):
+  cases=[("cron",None,"telegram",True),("cron","telegram",None,True),("cron","telegram","photon",True),("cron","photon","telegram",False),("cron","local","telegram",True),("photon","telegram","telegram",False),("telegram",None,"photon",True),("cron",None,None,False)]
+  for session,cron,requested,webp in cases:
+   with self.subTest(session=session,cron=cron,requested=requested):
+    args={"query":"demo-smile"}
+    if requested is not None:args["platform"]=requested
+    result=json.loads(self.service.handle(args,platform=session,cron_platform=cron))
+    directive=result["candidates"][0]["directive"]
+    self.assertEqual(directive.endswith(".webp"),webp)
+    self.assertEqual(directive.startswith("[[as_document]]"),webp)
+  for invalid in [None,[],"","telegram:123","a b"]:
+   self.assertIn("error",json.loads(self.service.handle({"query":"demo-smile","platform":invalid},platform="cron")))
+  self.assertTrue(json.loads(self.service.handle({"query":"demo-smile","platform":"telegram","mode":"mixed"},platform="cron"))["candidates"][0]["directive"].endswith(".png"))
  def test_mixed(self):self.assertTrue(self.call("demo-smile","telegram",mode="mixed")["candidates"][0]["directive"].endswith(".png"))
  def test_missing(self):self.assertFalse(self.call("demo-gone")["matched"])
  def test_deleted(self):
